@@ -1,0 +1,236 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ================= APPLICATION & MOTEUR =================
+package app {
+    class MainApp {
+        - primaryStage: Stage
+        + showMainMenu(): void
+        + startGame(laby: Labyrinthe): void
+        + openEditor(): void
+    }
+
+    class GameLoop {
+        - logicTimeline: Timeline
+        - renderTimeline: Timeline
+        + start(): void
+        + stop(): void
+    }
+}
+
+' ================= MODEL =================
+package model {
+    abstract class ObservableModel {
+        - views: List<View>
+        + addView(v: View): void
+        + removeView(v: View): void
+        + notifyViews(): void
+    }
+
+    package world {
+        class Labyrinthe {
+            - lab: Cases[][][]
+            + getCase(x: int, y: int, z: int): Cases
+            + setCase(x: int, y: int, z: int, c: Cases): void
+            + getWidth(): int
+            + getHeight(): int
+            + extend(direction: Direction): void
+            + clone(): Labyrinthe
+        }
+
+        abstract class Cases {
+            + {abstract} hasCollision(): boolean
+            + {abstract} onInteract(jeu: Jeu): void
+        }
+        class Sol extends Cases
+        class Mur extends Cases
+        class Vide extends Cases
+        class Gate extends Cases {
+            - targetMap: String
+        }
+
+        class HitBox {
+            - x: double
+            - y: double
+            - width: double
+            - height: double
+            + intersects(other: HitBox): boolean
+        }
+    }
+
+    package objects {
+        abstract class GameObject {
+            # x: double
+            # y: double
+            # hitbox: HitBox
+            + getHitBox(): HitBox
+            + getHitBoxAt(nextX: double, nextY: double): HitBox
+        }
+
+        abstract class Entity extends GameObject {
+            # speed: double
+            + {abstract} evolve(cmd: Commande, jeu: Jeu): void
+        }
+
+        class Player extends Entity {
+            - pv: int
+            + evolve(cmd: Commande, jeu: Jeu): void
+        }
+
+        class Enemy extends Entity {
+            + evolve(cmd: Commande, jeu: Jeu): void
+        }
+
+        class PNJ extends Entity {
+            + evolve(cmd: Commande, jeu: Jeu): void
+        }
+
+        class Prop extends GameObject {
+            - type: String
+        }
+    }
+
+    package game {
+        class Commande {
+            + haut: boolean
+            + bas: boolean
+            + gauche: boolean
+            + droite: boolean
+            + interact: boolean
+        }
+
+        class Jeu extends ObservableModel {
+            - laby: Labyrinthe
+            - player: Player
+            - entities: List<Entity>
+            - props: List<Prop>
+            - isPaused: boolean
+            + update(c: Commande): void
+            + hasCollision(hb: HitBox, ignore: Entity): boolean
+            + togglePause(): void
+        }
+    }
+
+    package editor {
+        class EditorModel extends ObservableModel {
+            - labyBase: Labyrinthe
+            - history: List<Labyrinthe>
+            - historyIndex: int
+            - currentZ: int
+            - selectedCaseType: Class<? extends Cases>
+            + placeCase(x: int, y: int): void
+            + undo(): void
+            + extendMap(dir: Direction): void
+            + saveMaps(): void
+        }
+    }
+
+    package persistence {
+        class LabyLoader {
+            {static} + loadLabys(): List<Labyrinthe>
+            {static} + saveLabys(labs: List<Labyrinthe>): void
+        }
+    }
+}
+
+' ================= VIEW =================
+package view {
+    interface View {
+        + update(m: ObservableModel): void
+    }
+
+    class GraphicSettings {
+        {static} + TAILLE: int = 160
+        {static} + DISTANCE_VUE: int[]
+        {static} + RESOLUTION: int[]
+    }
+
+    package menus {
+        class MainMenuView implements View {
+            + update(m: ObservableModel): void
+        }
+        class PauseMenuView implements View {
+            + update(m: ObservableModel): void
+        }
+        class SettingsView implements View {
+            + update(m: ObservableModel): void
+        }
+    }
+
+    package game {
+        class GameView implements View {
+            - worldRenderer: WorldRenderer
+            - entityRenderers: Map<GameObject, Node>
+            - pauseMenu: PauseMenuView
+            + update(m: ObservableModel): void
+        }
+        class WorldRenderer {
+            + render(laby: Labyrinthe): Group
+        }
+    }
+
+    package editor {
+        class EditorView implements View {
+            - zoomSize: int
+            - paletteView: ListCasesEditorView
+            + update(m: ObservableModel): void
+        }
+        class ListCasesEditorView implements View {
+            + update(m: ObservableModel): void
+        }
+    }
+}
+
+' ================= CONTROLLER =================
+package controller {
+    class InputController implements EventHandler<KeyEvent> {
+        - commande: Commande
+        - jeu: Jeu
+        + handle(event: KeyEvent): void
+    }
+
+    class MenuController implements EventHandler<MouseEvent> {
+        - app: MainApp
+        + handle(event: MouseEvent): void
+    }
+
+    class EditorController implements EventHandler<MouseEvent> {
+        - model: EditorModel
+        - view: EditorView
+        + handle(event: MouseEvent): void
+    }
+}
+
+' ================= RELATIONS =================
+MainApp --> GameLoop
+MainApp --> MenuController
+MainApp --> EditorController
+
+GameLoop --> Jeu : updates >
+GameLoop --> Commande : reads >
+GameLoop --> GameView : renders >
+
+ObservableModel "1" o--> "0..*" View : notifies >
+
+Jeu *-- "1" Labyrinthe
+Jeu *-- "1" Player
+Jeu *-- "0..*" Entity
+Jeu *-- "0..*" Prop
+Labyrinthe *-- "0..*" Cases
+GameObject *-- "1" HitBox
+
+GameView --> Jeu : observes >
+GameView *-- WorldRenderer
+GameView *-- PauseMenuView
+GameView ..> GraphicSettings
+
+EditorView --> EditorModel : observes >
+EditorView *-- ListCasesEditorView
+ListCasesEditorView --> EditorModel : observes >
+
+InputController --> Commande : modifies >
+InputController --> Jeu : pauses >
+EditorController --> EditorModel : commands >
+EditorController --> EditorView : zooms >
+EditorModel ..> LabyLoader : uses >
+@enduml
