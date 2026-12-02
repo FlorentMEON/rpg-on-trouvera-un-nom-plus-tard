@@ -1,0 +1,151 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "com.labyrinthe.app" {
+    class MainApp { - primaryStage: Stage
+        + showMainMenu() + showSettings() + startGame(laby: Labyrinthe) + resumeGame() + openEditor() + quit() }
+    class GameLoop { - timer: AnimationTimer
+        + start() + stop() }
+}
+
+package "com.labyrinthe.model" {
+    abstract class ObservableModel { - views: List<View>
+        + addView(v) + removeView(v) + notifyViews() }
+
+    package world {
+        class Labyrinthe { - lab: Cases[][] - props: List<PropPlacement> - spawns: List<SpawnPlacement> - startX, startY: double
+            + getCase(x,y) + setCase(x,y,c) + getWidth() + getHeight()
+            + extend(dir: Direction) + addProp(p) + removePropNear(x,y) + clone() }
+        abstract class Cases { + {abstract} hasCollision(): boolean + {abstract} getCode(): char + {abstract} getDisplayName(): String + getId(): String }
+        class Sol extends Cases
+        class Mur extends Cases
+        class Vide extends Cases
+        class Water extends Cases
+        class Grass extends Sol
+        class Stone extends Sol
+        class Cobble extends Sol
+        class CaseRegistry { {static} + all() {static} + of(type) {static} + fromCode(c) }
+        class HitBox { - x, y, width, height: double + intersects(o): boolean + distanceTo(px,py): double }
+        enum Direction { UP DOWN LEFT RIGHT }
+        class PropPlacement <<record>> { propId; x; y; rotation }
+        class SpawnPlacement <<record>> { kind; sprite; x; y; name; lines }
+    }
+
+    package objects {
+        abstract class GameObject { # x, y: double # hitbox: HitBox + getHitBox() + getHitBoxAt(nx, ny) }
+        abstract class Entity extends GameObject { # speed: double # facing: Direction # moving: boolean # spriteId: String
+            + {abstract} evolve(cmd: Commande, jeu: Jeu) # tryMove() # wander() }
+        class Player extends Entity { - pv: int + damage(n) + respawn(x,y) }
+        class Enemy extends Entity
+        class PNJ extends Entity { - name: String - lines: List<String> }
+        class Prop extends GameObject { - rotation: int + isSolid() + isInteractive() + onInteraction(jeu, player) }
+        class PropDefinition { id; displayName; modelFile; hitboxWidth; hitboxDepth; solid; modelScale; icon; color; interactLines }
+        interface Interactable { + onInteraction(jeu: Jeu, player: Player) }
+    }
+
+    package game {
+        class Commande { + haut, bas, gauche, droite, interact: boolean + consumeInteract() + reset() }
+        class Dialogue { - speaker - lines - index - typed + tick() + advance(): boolean + getVisibleText() }
+        class Jeu extends ObservableModel { {static} + DT: double - laby - player - entities - props - isPaused - dialogue
+            + update(c: Commande) + hasCollision(hb, ignore) + findInteractable(p) + tryInteract(p) + startDialogue(d) + togglePause() }
+    }
+
+    package editor {
+        enum EditorTool { TILE PROP ERASE_PROP START }
+        class EditorModel extends ObservableModel { - labys - labyBase - history - historyIndex - selectedCaseType - selectedPropId - propRotation - tool
+            + placeCase(x,y) + placeProp(x,y) + eraseProp(x,y) + setStart(x,y) + commit() + undo() + redo()
+            + extendMap(dir) + newMap(w,h) + selectMap(i) + saveMaps() }
+    }
+    package settings {
+        class SettingsModel extends ObservableModel { - resolutionIndex - distanceIndex + nextResolution() + nextDistance() }
+    }
+    package persistence {
+        class LabyLoader { {static} + loadLabys() {static} + saveLabys(labs) }
+        class PropCatalog { {static} + all() {static} + get(id) }
+        class ResourceScanner { {static} + list(dir) }
+    }
+}
+
+package "com.labyrinthe.view" {
+    interface View { + update(m: ObservableModel) }
+    class GraphicSettings { {static} + TAILLE = 160 {static} + DISTANCE_VUE {static} + RESOLUTION {static} + TILT }
+    class Styles
+
+    package assets {
+        class AssetCache { {static} + image(path) {static} + tile(id) {static} + sprite(id) }
+        class SpriteSheet { + frame(dir, col): Rectangle2D }
+        class ObjLoader { {static} + instantiate(dir, file, scale): Group }
+        class MeshBuilder { + quad(points, uv, out) + build(): TriangleMesh }
+    }
+    package menus {
+        class MainMenuView implements View
+        class PauseMenuView implements View
+        class SettingsView implements View
+    }
+    package "view.game" as vgame {
+        class GameView implements View { - entityRenderers: Map<Entity, SpriteView> - pauseMenu - dialogueView + update(m) }
+        class WorldRenderer { + render(laby): Group }
+        class SpriteView { + update(frame) }
+        class PropNode { {static} + create(p: Prop): Group }
+        class DialogueView { + show(d: Dialogue) }
+    }
+    package "view.editor" as veditor {
+        class EditorView implements View { - zoomSize - paletteView + setZoomSize(z) + setHover(x,y) + askMapSize() + chooseMap(labys) }
+        class ListCasesEditorView implements View
+    }
+}
+
+package "com.labyrinthe.controller" {
+    class InputController implements EventHandler<KeyEvent> { - commande - jeu }
+    class MenuController implements EventHandler<MouseEvent> { - app: MainApp }
+    class EditorController implements EventHandler<MouseEvent> { - model: EditorModel - view: EditorView - app: MainApp + attachKeyboard(scene) }
+}
+
+MainApp --> GameLoop
+MainApp --> MenuController
+MainApp --> EditorController
+MainApp --> InputController
+GameLoop --> Jeu : update (pas fixe)
+GameLoop --> Commande : lit
+GameLoop ..> Jeu : notifyViews (rendu)
+
+ObservableModel "1" o--> "0..*" View : notifie >
+Jeu *-- Labyrinthe
+Jeu *-- Player
+Jeu *-- "0..*" Entity
+Jeu *-- "0..*" Prop
+Jeu o-- "0..1" Dialogue
+Labyrinthe *-- "0..*" Cases
+Labyrinthe *-- "0..*" PropPlacement
+Labyrinthe *-- "0..*" SpawnPlacement
+GameObject *-- HitBox
+Prop --> PropDefinition
+Prop ..|> Interactable
+PNJ ..|> Interactable
+Jeu ..> PropCatalog
+EditorModel ..> LabyLoader
+PropCatalog ..> ResourceScanner
+Cases <.. CaseRegistry
+
+GameView --> Jeu : observe
+GameView *-- WorldRenderer
+GameView *-- "0..*" SpriteView
+GameView ..> PropNode
+GameView *-- PauseMenuView
+GameView *-- DialogueView
+GameView ..> GraphicSettings
+PropNode ..> ObjLoader
+SpriteView ..> SpriteSheet
+WorldRenderer ..> MeshBuilder
+SettingsView --> SettingsModel : observe
+EditorView --> EditorModel : observe
+EditorView *-- ListCasesEditorView
+ListCasesEditorView --> EditorModel : observe
+
+InputController --> Commande : modifie
+InputController --> Jeu : pause
+MenuController --> MainApp
+EditorController --> EditorModel : commande
+EditorController --> EditorView : zoom
+@enduml

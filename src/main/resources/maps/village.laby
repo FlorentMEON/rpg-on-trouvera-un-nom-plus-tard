@@ -1,0 +1,130 @@
+name Village
+size 40 28
+start 19.5 8.5
+tiles
+gggggggggggggggggggggggggggggggggggggggg
+wwwwwwwwwwwwwwwwwwwccwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwccwwwwwwwwwwwwwwwwwww
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+cccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccccc
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccssssssssccssssssssccggggggggg
+gggggggggccccccccccccccccccccccggggggggg
+gggggggggccccccccccccccccccccccggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+gggggggggggggggggggccggggggggggggggggggg
+mmmmmmmmmmmmmmmmmmccccmmmmmmmmmmmmmmmmmm
+end
+prop fence 2.5 3.4 0
+prop fence 3.5 3.4 0
+prop fence 4.5 3.4 0
+prop fence 5.5 3.4 0
+prop fence 6.5 3.4 0
+prop fence 7.5 3.4 0
+prop fence 8.5 3.4 0
+prop fence 9.5 3.4 0
+prop fence 10.5 3.4 0
+prop fence 11.5 3.4 0
+prop fence 12.5 3.4 0
+prop fence 13.5 3.4 0
+prop fence 14.5 3.4 0
+prop fence 15.5 3.4 0
+prop fence 16.5 3.4 0
+prop fence 17.5 3.4 0
+prop fence 22.5 3.4 0
+prop fence 23.5 3.4 0
+prop fence 24.5 3.4 0
+prop fence 25.5 3.4 0
+prop fence 26.5 3.4 0
+prop fence 27.5 3.4 0
+prop fence 28.5 3.4 0
+prop fence 29.5 3.4 0
+prop fence 30.5 3.4 0
+prop fence 31.5 3.4 0
+prop fence 32.5 3.4 0
+prop fence 33.5 3.4 0
+prop fence 34.5 3.4 0
+prop fence 35.5 3.4 0
+prop fence 36.5 3.4 0
+prop fence 37.5 3.4 0
+prop tree 1.5 0.5 0
+prop tree 4.5 0.5 0
+prop tree 8.5 0.5 0
+prop tree 13.5 0.5 0
+prop tree 26.5 0.5 0
+prop tree 31.5 0.5 0
+prop tree 36.5 0.5 0
+prop tree 38.5 0.5 0
+prop tree 2.5 6.5 0
+prop tree 5.5 5.5 0
+prop tree 13.5 5.5 0
+prop tree 16.5 6.5 0
+prop tree 24.5 6.5 0
+prop tree 27.5 5.5 0
+prop tree 35.5 6.5 0
+prop tree 37.5 5.5 0
+prop house 5.5 8.0 0
+prop house 33.5 8.0 0
+prop house 5.5 15.5 0
+prop house 5.5 21.5 0
+prop house 34.5 16.0 0
+prop house 34.5 22.0 0
+prop lamp 17.5 5.5 0
+prop lamp 22.5 5.5 0
+prop lamp 17.5 9.5 0
+prop lamp 22.5 9.5 0
+prop lamp 17.5 13.5 0
+prop lamp 22.5 13.5 0
+prop lamp 17.5 17.5 0
+prop lamp 22.5 17.5 0
+prop lamp 17.5 21.5 0
+prop lamp 22.5 21.5 0
+prop flowerbed 14.0 9.0 0
+prop flowerbed 26.0 9.0 0
+prop crate 8.5 10.0 0
+prop crate 11.5 14.5 0
+prop crate 12.5 14.5 0
+prop crate 11.5 15.4 0
+prop crate 27.5 15.5 0
+prop crate 28.5 15.5 0
+prop crate 27.5 20.5 0
+prop crate 3.0 12.5 0
+prop crate 37.0 13.0 0
+prop barrel 8.6 11.9 0
+prop barrel 12.5 20.5 0
+prop barrel 28.0 14.0 0
+prop barrel 36.8 19.0 0
+prop tree 2.5 24.5 0
+prop tree 4.5 25.5 0
+prop tree 12.5 26.5 0
+prop tree 15.5 25.5 0
+prop tree 25.5 26.5 0
+prop tree 28.5 25.5 0
+prop tree 35.5 25.5 0
+prop tree 38.5 24.5 0
+prop tree 2.5 17.5 0
+prop tree 38.5 12.5 0
+npc mage 16.5 8.5 Mira|Bonjour, voyageur ! Je suis Mira, apprentie magicienne.|Le village est calme aujourd'hui... mais les slimes rôdent près du mur sud.|Prends garde à toi, et reviens me voir si tu te sens perdu !
+npc villager 22.5 13.5 Gaspard|Hé ! Tu as vu ces maisons ? Elles ont toutes un toit bleu.|On dit que le toit de la grande maison est fait d'écailles de dragon.|Moi je n'y crois pas trop...
+npc merchant 12.0 18.5 Lina la marchande|Bienvenue ! Je n'ai plus rien à vendre, mais j'ai de bonnes histoires.|Savais-tu que tu peux ajouter tes propres modèles 3D dans le dossier resources ?
+npc villager 30.5 6.5 Vieux Théo|Ah, la vie au bord du canal... Rien ne vaut le bruit de l'eau.
+enemy slime 33.5 25.0
+enemy slime 27.5 25.5
+enemy slime 8.5 26.0
+enemy slime_red 3.5 19.5

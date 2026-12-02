@@ -1,0 +1,14 @@
+newmtl wall
+Kd 1.000 1.000 1.000
+map_Kd wall.png
+newmtl roof
+Kd 1.000 1.000 1.000
+map_Kd roof.png
+newmtl door
+Kd 0.588 0.333 0.157
+newmtl gold
+Kd 0.839 0.627 0.196
+newmtl glass
+Kd 0.235 0.157 0.118
+newmtl trim
+Kd 0.784 0.784 0.804

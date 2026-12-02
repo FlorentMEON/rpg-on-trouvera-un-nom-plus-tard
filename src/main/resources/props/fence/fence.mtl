@@ -1,0 +1,6 @@
+newmtl post
+Kd 0.839 0.627 0.196
+newmtl rail
+Kd 0.690 0.486 0.157
+newmtl cap
+Kd 0.941 0.784 0.392

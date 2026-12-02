@@ -1,0 +1,12 @@
+newmtl wood
+Kd 0.745 0.431 0.196
+newmtl soil
+Kd 0.392 0.251 0.149
+newmtl f1
+Kd 0.863 0.196 0.235
+newmtl f2
+Kd 0.980 0.745 0.235
+newmtl f3
+Kd 0.941 0.471 0.667
+newmtl leaf
+Kd 0.235 0.588 0.235

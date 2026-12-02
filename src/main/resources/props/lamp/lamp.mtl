@@ -1,0 +1,4 @@
+newmtl iron
+Kd 0.188 0.282 0.329
+newmtl glass
+Kd 0.980 0.941 0.745
