@@ -4,6 +4,7 @@ import com.labyrinthe.model.game.Commande;
 import com.labyrinthe.model.game.Jeu;
 
 public class Player extends Entity {
+    private String pseudo;
     private int pv;
     private final int pvMax = 5;
     private int invulnerable;

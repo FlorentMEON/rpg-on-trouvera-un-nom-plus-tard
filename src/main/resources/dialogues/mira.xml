@@ -1,0 +1,19 @@
+<dialogues npc="mira" speaker="Mira">
+    <dialogue when="quest:herbes_de_mira=none">
+        <line>Bonjour {player} ! Peux-tu m'aider ?</line>
+        <line>Trois slimes rôdent près du mur sud.</line>
+        <action type="startQuest" quest="herbes_de_mira"/>
+    </dialogue>
+
+    <dialogue when="quest:herbes_de_mira=active">
+        <line>Alors {player}, ces slimes ?</line>
+    </dialogue>
+
+    <dialogue when="quest:herbes_de_mira=completed">
+        <line>Merci encore, {player} !</line>
+    </dialogue>
+
+    <dialogue>  <!-- par défaut, sans condition -->
+        <line>Bonjour, voyageur.</line>
+    </dialogue>
+</dialogues>

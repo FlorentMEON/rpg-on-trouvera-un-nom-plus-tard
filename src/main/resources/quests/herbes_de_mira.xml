@@ -1,0 +1,11 @@
+<quest id="herbes_de_mira">
+    <title>Les herbes de Mira</title>
+    <description>Mira a besoin de votre aide contre les slimes.</description>
+    <giver npc="mira"/>
+    <requires quest="intro" />            <!-- optionnel -->
+    <objectives>
+        <kill target="slime" count="3"/>
+        <talk npc="mira"/>
+    </objectives>
+    <reward gold="50" item="potion"/>
+</quest>
